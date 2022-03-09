@@ -8,8 +8,11 @@ import {
    Animated,
    NativeModules,
    NativeEventEmitter,
-   Platform
+   Platform,
+   Alert
 } from 'react-native'
+
+//import { SafeAreaView } from 'react-native-safe-area-context'
 
 import {
    IterableInboxCustomizations,
@@ -71,7 +74,7 @@ const IterableInbox = ({
    } = styles
 
    const navTitleHeight = headline.height + headline.paddingTop + headline.paddingBottom
-   const updatedContainer = { ...container, width: 2 * width, height: height - navTitleHeight - 40 }
+   const updatedContainer = { ...container, width: 2 * width } //, height: height - navTitleHeight - 40 }
    const messageListContainer = { width: width }
 
    headline = { ...headline, height: Platform.OS === "android" ? 70 : 60 }
@@ -130,6 +133,7 @@ const IterableInbox = ({
       RNEventEmitter.addListener(
          "receivedIterableInboxChanged",
          () => {
+            //Alert.alert("MEOW")
             fetchInboxMessages()
          }
       )
@@ -164,6 +168,8 @@ const IterableInbox = ({
       setSelectedRowViewModelIdx(index)
 
       Iterable.trackInAppOpen(rowViewModels[index].inAppMessage, IterableInAppLocation.inbox)
+
+      //Alert.alert(`${rowViewModels[index].inAppMessage.inboxMetadata.title} selected`)
 
       slideLeft()
    }
@@ -249,7 +255,7 @@ const IterableInbox = ({
    }
 
    return(
-      <View style={updatedContainer}>
+      //<View style={updatedContainer}>
          <Animated.View
             style={{
                transform: [
@@ -269,7 +275,7 @@ const IterableInbox = ({
             {showMessageList(loading)}
             {showMessageDisplay(rowViewModels, selectedRowViewModelIdx)}
          </Animated.View>
-      </View>
+      //</View>
    )
 }
 
@@ -283,7 +289,10 @@ const styles = StyleSheet.create({
       flex: 1,
       flexDirection: 'row',
       alignItems: 'center',
-      justifyContent: 'flex-start'
+      justifyContent: 'flex-start',
+      paddingBottom: 0,
+      paddingLeft: 0,
+      paddingRight: 0
    },
 
    headline: {
